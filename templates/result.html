@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ project.name }} - ProjectForge AI{% endblock %}
+
+{% block content %}
+
+<nav class="navbar">
+    <div class="logo">🚀 ProjectForge AI</div>
+    <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('generator') }}">Generate Another</a></li>
+    </ul>
+</nav>
+
+<section class="hero result-hero">
+    <div class="glass result-glass">
+        <h1 class="form-title">{{ project.name }}</h1>
+        <p class="form-subtitle">{{ project.description }}</p>
+
+        <div class="result-section">
+            <h3>🛠 Tech Stack</h3>
+            <div class="chip-row">
+                {% for tech in project.tech_stack %}
+                <span class="chip">{{ tech }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="result-section">
+            <h3>✨ Features</h3>
+            <ul class="result-list">
+                {% for feature in project.features %}
+                <li>{{ feature }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="result-section">
+            <h3>📁 Folder Structure</h3>
+            <pre class="code-box">{% for line in project.folder_structure %}{{ line }}
+{% endfor %}</pre>
+        </div>
+
+        <div class="result-section">
+            <h3>📅 Development Roadmap</h3>
+            <ol class="result-list">
+                {% for step in project.roadmap %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+
+        <div class="result-section">
+            <h3>📘 GitHub README</h3>
+            <pre class="code-box" id="readmeBox">{{ project.github_readme }}</pre>
+            <button class="secondary copy-btn" data-copy-target="readmeBox">Copy README</button>
+        </div>
+
+        <div class="result-section">
+            <h3>📄 Resume Description</h3>
+            <p class="resume-box">{{ project.resume_description }}</p>
+        </div>
+
+        <div class="buttons">
+            <a href="/download">
+    <button class="primary">
+        📄 Download PDF
+    </button>
+</a>
+            <a href="{{ url_for('generator') }}"><button class="primary" type="button">Generate Another</button></a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

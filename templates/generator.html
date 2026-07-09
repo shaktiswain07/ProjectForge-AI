@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block title %}Generate a Project - ProjectForge AI{% endblock %}
+
+{% block content %}
+
+<nav class="navbar">
+    <div class="logo">🚀 ProjectForge AI</div>
+    <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('home') }}#features">Features</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="glass form-glass">
+        <h1 class="form-title">Tell us about yourself</h1>
+        <p class="form-subtitle">We'll generate one personalized project idea for you.</p>
+
+        {% if error %}
+        <div class="form-alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('generate') }}" id="generatorForm" class="generator-form">
+
+            <div class="form-group">
+                <label>Programming Languages</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-pill"><input type="checkbox" name="language" value="Java"> Java</label>
+                    <label class="checkbox-pill"><input type="checkbox" name="language" value="Python"> Python</label>
+                    <label class="checkbox-pill"><input type="checkbox" name="language" value="JavaScript"> JavaScript</label>
+                    <label class="checkbox-pill"><input type="checkbox" name="language" value="SQL"> SQL</label>
+                    <label class="checkbox-pill"><input type="checkbox" name="language" value="C++"> C++</label>
+                    <label class="checkbox-pill"><input type="checkbox" name="language" value="C#"> C#</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="interest">Interest Area</label>
+                <select name="interest" id="interest" required>
+                    <option value="" disabled selected>Select an interest</option>
+                    <option value="AI">AI / Machine Learning</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile Apps">Mobile Apps</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="Game Development">Game Development</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Difficulty</label>
+                <select name="difficulty" id="difficulty">
+                    <option value="Easy">Easy</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Time Available</label>
+                <select name="time" id="time">
+                    <option value="1 Day">1 Day</option>
+                    <option value="2 Days">2 Days</option>
+                    <option value="7 Days" selected>7 Days</option>
+                    <option value="2 Weeks">2 Weeks</option>
+                    <option value="1 Month">1 Month</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="primary" id="generateSubmitBtn">Generate Project</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

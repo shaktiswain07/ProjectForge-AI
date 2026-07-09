@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block title %}ProjectForge AI{% endblock %}
+
+{% block content %}
+
+<!-- Navigation -->
+
+<nav class="navbar">
+
+    <div class="logo">🚀 ProjectForge AI</div>
+
+    <ul>
+
+        <li><a href="#">Home</a></li>
+
+        <li><a href="#features">Features</a></li>
+
+        <li><a href="#about">About</a></li>
+
+        <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+</nav>
+
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <div class="glass">
+
+        <h1>Build Amazing Software Projects with AI</h1>
+
+        <p>
+
+            Generate complete software project ideas, GitHub README,
+            roadmap, folder structure, starter code and resume
+            descriptions within seconds.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="{{ url_for('generator') }}"><button class="primary" type="button">
+                Generate Project
+            </button></a>
+
+            <a href="#features"><button class="secondary" type="button">
+                View Demo
+            </button></a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <h2>Why Choose ProjectForge AI?</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="icon">🤖</div>
+
+            <h3>AI Project Generation</h3>
+
+            <p>Generate complete software projects using Artificial Intelligence.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">📘</div>
+
+            <h3>GitHub Ready</h3>
+
+            <p>Automatically generate professional README files.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">📄</div>
+
+            <h3>Resume Ready</h3>
+
+            <p>Create ATS-friendly project descriptions instantly.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="icon">💻</div>
+
+            <h3>Starter Code</h3>
+
+            <p>Receive starter templates to begin development immediately.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
